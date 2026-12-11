@@ -1,12 +1,16 @@
 import java.util.Scanner;
 public class Percobaan3no19 {
 
-    static double hitungLaba(double saldo, int tahun) {
+    static double hitungLaba(double saldo, int tahun,double persenLaba) {
         if (tahun == 0) {
             return (saldo);
         } else {
-            return (1.11 * hitungLaba(saldo, tahun - 1));
+            double faktorPertumbuhan = 1.0 + (persenLaba / 100.0);
+            return faktorPertumbuhan * hitungLaba(saldo, tahun - 1, persenLaba);
         }
+    }
+    static double hitungLaba(double saldo, int tahun) {
+        return hitungLaba(saldo, tahun, 11.0);
     }
 
     public static void main(String[] args) {
@@ -18,10 +22,20 @@ public class Percobaan3no19 {
         saldoAwal = sc.nextDouble();
         System.out.print("Lamanya investasi (tahun) : ");
         tahun = sc.nextInt();
+        System.out.print("presentase laba pertahun (%) [enter untuk default 11%]:");
+        sc.nextLine();
+        String inputPersen = sc.nextLine().trim();
 
-        System.out.print("Jumlah saldo setelah " + tahun + " tahun: ");
-        System.out.println(hitungLaba(saldoAwal, tahun));
-
+        double saldoAkhir;
+        if (inputPersen.isEmpty()) {
+            saldoAkhir = hitungLaba(saldoAwal, tahun);
+            System.out.println("Menggunakan laba default 11% per tahun.");
+        } else {
+            double persenLaba = Double.parseDouble(inputPersen);
+            saldoAkhir = hitungLaba(saldoAwal, tahun, persenLaba);
+            System.out.println("Menggunakan laba " + persenLaba + "% per tahun.");
+        }
+        System.out.print("Jumlah saldo setelah " + tahun + " tahun: " + saldoAkhir);
         sc.close();
     }
 } 
